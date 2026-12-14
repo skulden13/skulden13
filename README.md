@@ -28,6 +28,7 @@ My main stack is **Javascript, TypeScript, React, Next.js**. I also work with **
 - 🤝 Comfortable working directly with customers and distributed international teams
 - 🤖 Using AI-assisted development tools, including ChatGPT and Claude Code
 - 📍 Based in **Tbilisi, Georgia 🇬🇪**
+- 🇬🇧 Languages: **English:** professional working proficiency, B2+, 🇪🇸 **Spanish:** A1-A2, Ukrainian, Russian: native or bilingual
 - 🏃 Outside of work: running, 🚴 cycling, ⛷️ skiing, and 📷 photography
 
 ---
@@ -112,16 +113,6 @@ My main stack is **Javascript, TypeScript, React, Next.js**. I also work with **
 - **1.2K+ community members:** built a language-validation bot used in Telegram groups.
 
 ---
-
-## 🎓 Education & Languages
-
-**Master's degree in Intelligent Decision Support Systems (Computer Science)**  
-Petro Mohyla Black Sea National University · 2004 - 2010
-
-**English:** professional working proficiency, B2+
-**Spanish:** A1-A2
-**Ukrainian & Russian:** native or bilingual
-
 
 ## <img src="https://cdn.simpleicons.org/github/000000" alt="GitHub" width="24" height="24"> GitHub Statistics
 
