@@ -14,8 +14,6 @@
   <img src="https://komarev.com/ghpvc/?username=skulden13&color=green" alt="Profile Views"/>
 </p>
 
----
-
 ## 👨‍💻 About Me
 
 I'm a **Senior Frontend / Full-stack Engineer with 15+ years of software development experience**. I build complex web interfaces, design frontend architecture, and modernize existing products.
@@ -32,8 +30,6 @@ My main stack is **Javascript, TypeScript, React, Next.js**. I also work with **
 - 📍 Based in **Tbilisi, Georgia 🇬🇪**
 - 🇬🇧 Languages: **English:** professional working proficiency, B2+, 🇪🇸 **Spanish:** A1-A2, Ukrainian, Russian: native or bilingual
 - 🏃 Outside of work: running, 🚴 cycling, ⛷️ skiing, and 📷 photography
-
----
 
 ## 🚀 Tech Stack & Skills
 
@@ -106,15 +102,11 @@ My main stack is **Javascript, TypeScript, React, Next.js**. I also work with **
   <img src="https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=claude&logoColor=white" alt="Claude Code">
 </p>
 
----
-
 ## 🏆 Highlights
 
 - **Built from scratch:** led frontend development of a document-management Admin Web Panel at Definely. introduced Automated regression testing using Jest and Cypress at Definely and integrated them into CI.
 - **3M+ registered users:** contributed to a large online learning platform at ivelum.
 - **1.2K+ community members:** built a language-validation bot used in Telegram groups.
-
----
 
 ## <img src="https://cdn.simpleicons.org/github/000000" alt="GitHub" width="24" height="24"> GitHub Statistics
 
