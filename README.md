@@ -122,6 +122,6 @@ Petro Mohyla Black Sea National University · 2004 - 2010
   <img
     src="https://github-readme-stats.vercel.app/api/top-langs/?username=skulden13&layout=normal&langs_count=8&card_width=600&hide_border=false&border_color=58A6FF&border_radius=12&bg_color=0D1117&title_color=58A6FF&text_color=C9D1D9"
     alt="Denys Skulimovskyi Most Used Languages"
-    width="100%"
+    width="70%"
   />
 </p>
