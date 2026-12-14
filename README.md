@@ -20,6 +20,8 @@
 
 I'm a **Senior Frontend / Full-stack Engineer with 15+ years of software development experience**. I build complex web interfaces, design frontend architecture, and modernize existing products.
 
+I specialize in reusable UI components, API integration, state management, and frontend performance optimization. I focus on writing clean, maintainable code and creating intuitive user experiences.
+
 My main stack is **Javascript, TypeScript, React, Next.js**. I also work with **Python and Django**.
 
 - 💼 Currently working independently on frontend and full-stack projects
