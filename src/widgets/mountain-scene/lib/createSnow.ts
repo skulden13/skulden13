@@ -18,7 +18,7 @@ export function createSnow() {
   if (context) {
     const gradient = context.createRadialGradient(16, 16, 1, 16, 16, 15);
     gradient.addColorStop(0, 'rgba(255,255,255,1)');
-    gradient.addColorStop(0.45, 'rgba(255,255,255,0.9)');
+    gradient.addColorStop(0.6, 'rgba(255,255,255,1)');
     gradient.addColorStop(1, 'rgba(255,255,255,0)');
     context.fillStyle = gradient;
     context.fillRect(0, 0, 32, 32);
@@ -29,11 +29,11 @@ export function createSnow() {
   attribute.setUsage(THREE.DynamicDrawUsage);
   geometry.setAttribute('position', attribute);
   const material = new THREE.PointsMaterial({
-    color: '#d4e1ed',
-    size: 0.065,
+    color: '#a0cbf6',
+    size: 0.09,
     map: texture,
     transparent: true,
-    opacity: 0.85,
+    opacity: 0.95,
     depthWrite: false,
   });
   const particles = new THREE.Points(geometry, material);
@@ -42,6 +42,12 @@ export function createSnow() {
 
   return {
     particles,
+    setNight(night: boolean) {
+      // Cool blue flakes stay visible against the pale daytime background.
+      material.color.set(night ? '#e4efff' : '#a0cbf6');
+      material.size = night ? 0.075 : 0.09;
+      material.opacity = night ? 0.85 : 0.95;
+    },
     update(delta: number) {
       if (!particles.visible) return;
       elapsed += delta;

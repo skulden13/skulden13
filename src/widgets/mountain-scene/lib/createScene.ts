@@ -331,6 +331,7 @@ export function createScene(host: HTMLDivElement) {
       camp.group.visible = night;
       paused = nextPaused;
       snowfall.particles.visible = snowEnabled;
+      snowfall.setNight(nextNight);
       ambient.color.set(night ? '#8299c4' : '#eaf2ff');
       ambient.intensity = night ? 1.2 : 1.8;
       sun.color.set(night ? '#9ebded' : '#fff5eb');
