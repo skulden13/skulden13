@@ -272,8 +272,8 @@ export function createScene(host: HTMLDivElement) {
   const move = (event: PointerEvent) => {
     if (paused) return;
     const r = host.getBoundingClientRect();
-    pointer.x = ((event.clientX - r.left) / r.width - 0.5) * 0.35;
-    pointer.y = ((event.clientY - r.top) / r.height - 0.5) * 0.08;
+    pointer.x = ((event.clientX - r.left) / r.width - 0.5) * 2.5;
+    pointer.y = ((event.clientY - r.top) / r.height - 0.5) * 0.15;
   };
   const leave = () => {
     pointer.x = 0;
