@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createSnow } from './createSnow';
 
 // A stylized Kazbek massif, inspired by its silhouette from Stepantsminda.
 // One dominant summit, a lower shoulder, and radiating ridges replace isolated peaks.
@@ -55,6 +56,8 @@ export function createScene(host: HTMLDivElement) {
   camera.lookAt(0, 1.15, 0);
   const world = new T.Group();
   scene.add(world);
+  const snowfall = createSnow();
+  world.add(snowfall.particles);
   const ambient = new T.HemisphereLight(0xeaf2ff, 0x77716e, 1.8);
   scene.add(ambient);
   const sun = new T.DirectionalLight(0xfff5eb, 2.2);
@@ -252,7 +255,7 @@ export function createScene(host: HTMLDivElement) {
   );
   flag.position.copy(end).add(new T.Vector3(0.115, 0.34, 0));
   world.add(flag);
-  
+
   let night = false;
   let paused = false;
   let visible = !document.hidden;
@@ -285,6 +288,7 @@ export function createScene(host: HTMLDivElement) {
     const delta = last ? Math.min((time - last) / 1000, 0.05) : 0;
     last = time;
     phase += delta * 0.025;
+    snowfall.update(delta);
     runner.position.copy(trail.getPointAt(phase % 1));
     world.rotation.y += (pointer.x - world.rotation.y) * 0.04;
     world.rotation.x += (pointer.y - world.rotation.x) * 0.04;
@@ -308,9 +312,10 @@ export function createScene(host: HTMLDivElement) {
   loop();
 
   return {
-    update(nextNight: boolean, nextPaused: boolean) {
+    update(nextNight: boolean, nextPaused: boolean, snowEnabled: boolean) {
       night = nextNight;
       paused = nextPaused;
+      snowfall.particles.visible = snowEnabled;
       ambient.color.set(night ? '#8299c4' : '#eaf2ff');
       ambient.intensity = night ? 1.2 : 1.8;
       sun.color.set(night ? '#9ebded' : '#fff5eb');
@@ -319,6 +324,7 @@ export function createScene(host: HTMLDivElement) {
     },
     dispose() {
       renderer.setAnimationLoop(null);
+      snowfall.dispose();
       observer.disconnect();
       host.removeEventListener('pointermove', move);
       host.removeEventListener('pointerleave', leave);

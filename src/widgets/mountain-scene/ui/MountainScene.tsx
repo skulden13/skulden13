@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { MoveUpRight, Sun, Moon, Mountain } from 'lucide-react';
 import { createScene } from '../lib/createScene';
 
-type Props = { night: boolean; paused: boolean; onTheme: () => void };
-export function MountainScene({ night, paused, onTheme }: Props) {
+type Props = { snow: boolean; night: boolean; paused: boolean; onTheme: () => void };
+export function MountainScene({ night, paused, onTheme, snow }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
   const label = useRef<HTMLDivElement>(null);
@@ -21,7 +21,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
       scene.current = null;
     };
   }, []);
-  useEffect(() => scene.current?.update(night, paused), [night, paused]);
+  useEffect(() => scene.current?.update(night, paused, snow), [night, paused, snow]);
   useEffect(() => {
     const element = container.current;
     const tile = label.current;

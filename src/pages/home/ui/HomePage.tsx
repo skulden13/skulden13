@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState, type CSSProperties } from 'react';
 import { Mountain, MapPin } from 'lucide-react';
+import { useWinterSeason } from '../../../shared/lib/useWinterSeason';
 import { Profile } from '../../../widgets/profile';
 import { SceneControls } from '../../../features/scene-controls';
 
@@ -8,6 +9,8 @@ const MountainScene = lazy(() =>
 );
 
 export function HomePage() {
+  const winter = useWinterSeason();
+  const [snow, setSnow] = useState(true);
   const [night, setNight] = useState(
     () => window.matchMedia('(prefers-color-scheme: dark)').matches,
   );
@@ -52,6 +55,9 @@ export function HomePage() {
         <SceneControls
           night={night}
           paused={paused}
+          snowAvailable={winter}
+          snow={winter && snow}
+          onSnow={() => setSnow((value) => !value)}
           onTheme={() => setNight((v) => !v)}
           onPause={() => setPaused((v) => !v)}
         />
@@ -74,6 +80,7 @@ export function HomePage() {
             <MountainScene
               night={night}
               paused={paused}
+              snow={winter && snow}
               onTheme={() => setNight((v) => !v)}
             />
           </Suspense>
