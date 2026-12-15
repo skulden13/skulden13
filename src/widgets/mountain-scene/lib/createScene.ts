@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { createSnow } from './createSnow';
+import { createNightCamp } from './createNightCamp';
 
 // A stylized Kazbek massif, inspired by its silhouette from Stepantsminda.
 // One dominant summit, a lower shoulder, and radiating ridges replace isolated peaks.
@@ -169,6 +170,17 @@ export function createScene(host: HTMLDivElement) {
   shadow.rotation.x = -Math.PI / 2;
   shadow.position.y = -0.5;
   world.add(shadow);
+  const campsite = { x: 0.3, z: 2.12 };
+  const camp = createNightCamp();
+  // Keep the tent floor above the highest corner of its small forest clearing.
+  const campHeight = Math.max(
+    ...[-0.18, 0.18].flatMap((x) =>
+      [-0.18, 0.18].map((z) => elevation(campsite.x + x, campsite.z + z)),
+    ),
+  );
+  camp.group.position.set(campsite.x, campHeight + 0.02, campsite.z);
+  world.add(camp.group);
+
   const treeGeometry = new T.ConeGeometry(0.13, 0.55, 5);
   const treeMaterial = new T.MeshStandardMaterial({
     color: '#3e6652',
@@ -179,6 +191,7 @@ export function createScene(host: HTMLDivElement) {
     const x = Math.sin(i * 127.1) * 2.6;
     const z = Math.cos(i * 73.7) * 2.6;
     if (
+      Math.hypot(x - campsite.x, z - campsite.z) < 0.65 ||
       Math.hypot(x, z) > 2.65 ||
       elevation(x, z) > 0.95 ||
       Math.abs(x + 0.6 * Math.sin(z * 2)) < 0.35
@@ -259,7 +272,7 @@ export function createScene(host: HTMLDivElement) {
   let night = false;
   let paused = false;
   let visible = !document.hidden;
-  let phase = 0;
+  let phase = 0.15;
   let last = 0;
   const pointer = { x: 0, y: 0 };
   const resize = () => {
@@ -287,8 +300,9 @@ export function createScene(host: HTMLDivElement) {
   const tick = (time: number) => {
     const delta = last ? Math.min((time - last) / 1000, 0.05) : 0;
     last = time;
-    phase += delta * 0.025;
+    if (!night) phase += delta * 0.025;
     snowfall.update(delta);
+    camp.update(delta);
     runner.position.copy(trail.getPointAt(phase % 1));
     world.rotation.y += (pointer.x - world.rotation.y) * 0.04;
     world.rotation.x += (pointer.y - world.rotation.x) * 0.04;
@@ -314,6 +328,7 @@ export function createScene(host: HTMLDivElement) {
   return {
     update(nextNight: boolean, nextPaused: boolean, snowEnabled: boolean) {
       night = nextNight;
+      camp.group.visible = night;
       paused = nextPaused;
       snowfall.particles.visible = snowEnabled;
       ambient.color.set(night ? '#8299c4' : '#eaf2ff');
@@ -325,6 +340,7 @@ export function createScene(host: HTMLDivElement) {
     dispose() {
       renderer.setAnimationLoop(null);
       snowfall.dispose();
+      camp.dispose();
       observer.disconnect();
       host.removeEventListener('pointermove', move);
       host.removeEventListener('pointerleave', leave);
