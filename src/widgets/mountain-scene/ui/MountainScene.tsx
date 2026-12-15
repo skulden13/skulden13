@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { MoveUpRight, Sun, Moon, Mountain } from 'lucide-react';
+import { HobbyLinks } from '../../../features/hobby-links';
 import { createScene } from '../lib/createScene';
 
 type Props = { night: boolean; paused: boolean; onTheme: () => void };
@@ -110,9 +111,10 @@ export function MountainScene({ night, paused, onTheme }: Props) {
           />
         </svg>
       )}
+      <HobbyLinks paused={paused} />
       <div
         ref={label}
-        className="translate-x-[var(--label-x,0px)] translate-y-[var(--label-y,0px)] transition-transform duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none pointer-events-none absolute right-[5%] bottom-[14%] md:bottom-[23%] compact-landscape:bottom-[8%] z-10 flex items-center gap-2 md:gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-2 md:px-4 md:py-3 compact-landscape:px-2 compact-landscape:py-1 shadow-sm backdrop-blur-sm sm:right-[10%]"
+        className="translate-x-[var(--label-x,0px)] translate-y-[var(--label-y,0px)] transition-transform duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none pointer-events-none absolute right-[5%] bottom-[30%] md:bottom-[23%] compact-landscape:bottom-[28%] z-10 flex items-center gap-2 md:gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-2 md:px-4 md:py-3 compact-landscape:px-2 compact-landscape:py-1 shadow-sm backdrop-blur-sm sm:right-[10%]"
       >
         <Mountain
           aria-hidden="true"
@@ -136,7 +138,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
         </div>
         <MoveUpRight size={21} strokeWidth={1} />
       </div>
-      <p className="compact-landscape:hidden absolute bottom-1 md:bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[.14em] text-[var(--muted)]">
+      <p className="hidden md:block compact-landscape:hidden absolute bottom-1 md:bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[.14em] text-[var(--muted)]">
         {sceneHint}
       </p>
     </div>
