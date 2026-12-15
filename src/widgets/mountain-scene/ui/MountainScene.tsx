@@ -70,7 +70,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-[20%] inset-y-[17%] rounded-full border border-dashed border-[var(--line)]"
       />
-      <span className="hidden md:block absolute top-[12%] left-[17%] font-mono text-[9px] tracking-[.2em] text-[var(--muted)]">
+      <span className="hidden md:block compact-landscape:hidden absolute top-[12%] left-[17%] font-mono text-[9px] tracking-[.2em] text-[var(--muted)]">
         THE SCENIC ROUTE
       </span>
       <button
@@ -112,7 +112,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
       )}
       <div
         ref={label}
-        className="translate-x-[var(--label-x,0px)] translate-y-[var(--label-y,0px)] transition-transform duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none pointer-events-none absolute right-[5%] bottom-[14%] md:bottom-[23%] z-10 flex items-center gap-2 md:gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-2 md:px-4 md:py-3 shadow-sm backdrop-blur-sm sm:right-[10%]"
+        className="translate-x-[var(--label-x,0px)] translate-y-[var(--label-y,0px)] transition-transform duration-300 ease-out motion-reduce:transform-none motion-reduce:transition-none pointer-events-none absolute right-[5%] bottom-[14%] md:bottom-[23%] compact-landscape:bottom-[8%] z-10 flex items-center gap-2 md:gap-3 rounded-xl border border-[var(--line)] bg-[var(--paper)]/90 px-3 py-2 md:px-4 md:py-3 compact-landscape:px-2 compact-landscape:py-1 shadow-sm backdrop-blur-sm sm:right-[10%]"
       >
         <Mountain
           aria-hidden="true"
@@ -127,7 +127,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
           </p>
         </div>
       </div>
-      <div className="hidden md:flex pointer-events-none absolute inset-x-[13%] bottom-[7%] items-end justify-between text-[var(--muted)]">
+      <div className="hidden md:flex compact-landscape:hidden pointer-events-none absolute inset-x-[13%] bottom-[7%] items-end justify-between text-[var(--muted)]">
         <div>
           <p className="mb-2 font-mono text-[9px] uppercase tracking-[.16em]">
             Inspired by the Caucasus
@@ -136,7 +136,7 @@ export function MountainScene({ night, paused, onTheme }: Props) {
         </div>
         <MoveUpRight size={21} strokeWidth={1} />
       </div>
-      <p className="absolute bottom-1 md:bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[.14em] text-[var(--muted)]">
+      <p className="compact-landscape:hidden absolute bottom-1 md:bottom-0 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[9px] uppercase tracking-[.14em] text-[var(--muted)]">
         {sceneHint}
       </p>
     </div>

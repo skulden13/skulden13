@@ -33,9 +33,9 @@ export function HomePage() {
   return (
     <div
       style={palette}
-      className="flex h-dvh flex-col overflow-x-clip bg-[var(--paper)] px-4 text-[var(--ink)] transition-colors duration-700 sm:px-8 xl:px-16"
+      className="compact-landscape:pl-[max(1rem,env(safe-area-inset-left))] compact-landscape:pr-[max(1rem,env(safe-area-inset-right))] compact-landscape:pb-[env(safe-area-inset-bottom)] flex h-dvh flex-col overflow-x-clip bg-[var(--paper)] px-4 text-[var(--ink)] transition-colors duration-700 sm:px-8 xl:px-16"
     >
-      <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between border-b border-[var(--line)] py-2 md:py-3 shrink-0">
+      <header className="mx-auto flex w-full max-w-[1440px] items-center justify-between border-b border-[var(--line)] py-2 md:py-3 shrink-0 compact-landscape:py-1">
         <a
           href="#home"
           aria-label="Denys home"
@@ -46,7 +46,7 @@ export function HomePage() {
             ds<span className="text-[#d8754c]">.</span>
           </span>
         </a>
-        <span className="hidden font-mono text-[10px] uppercase tracking-[.18em] text-[var(--muted)] sm:block">
+        <span className="hidden font-mono text-[10px] uppercase tracking-[.18em] text-[var(--muted)] sm:block compact-landscape:hidden">
           Somewhere between code & the mountains.
         </span>
         <SceneControls
@@ -59,11 +59,11 @@ export function HomePage() {
 
       <main
         id="home"
-        className="relative mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-rows-[auto_minmax(0,1fr)] items-center md:grid-cols-[.95fr_1.05fr] md:grid-rows-1"
+        className="relative mx-auto grid min-h-0 w-full max-w-[1440px] flex-1 grid-rows-[auto_minmax(0,1fr)] items-center md:grid-cols-[.95fr_1.05fr] md:grid-rows-1 compact-landscape:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] compact-landscape:grid-rows-[minmax(0,1fr)] compact-landscape:gap-4 compact-landscape:py-2"
       >
         <Profile />
- 
-        <div className="relative h-full min-h-0 md:-ml-8 md:-mr-8 md:max-h-[650px]">
+
+        <div className="relative h-full min-h-0 md:-ml-8 md:-mr-8 md:max-h-[650px] compact-landscape:mx-0">
           <Suspense
             fallback={
               <div className="grid h-full place-items-center text-xs text-[var(--muted)]">
@@ -80,7 +80,7 @@ export function HomePage() {
         </div>
       </main>
 
-      <footer className="mx-auto flex w-full max-w-[1440px] shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] py-2 md:py-3 text-[10px] tracking-wide text-[var(--muted)]">
+      <footer className="mx-auto flex w-full max-w-[1440px] shrink-0 flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] py-2 md:py-3 compact-landscape:py-1 compact-landscape:relative compact-landscape:z-20 compact-landscape:bg-[var(--paper)] text-[10px] tracking-wide text-[var(--muted)]">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px]">
           <MapPin size={12} aria-hidden="true" />
           <span>Tbilisi, Georgia 🇬🇪</span>

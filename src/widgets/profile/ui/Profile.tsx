@@ -4,31 +4,36 @@ import { profile } from '../../../shared/config/profile';
 
 export function Profile() {
   return (
-    <section className="relative z-10 max-w-xl py-2 md:py-4">
-      <p className="mb-2 md:mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.22em] text-[var(--muted)]">
+    <section className="relative z-10 max-w-xl py-2 md:py-4 compact-landscape:py-0 compact-landscape:min-w-0">
+      <p className="compact-landscape:hidden mb-2 md:mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[.22em] text-[var(--muted)]">
         <span className="h-1.5 w-1.5 rounded-full bg-[#d8754c]" />
         Engineer. Runner. Explorer.
       </p>
-      <h1 className="text-[clamp(2rem,min(5.6vw,9svh),5.8rem)] leading-[.98] font-normal tracking-[-.075em]">
+      <h1 className="text-[clamp(2rem,min(5.6vw,9svh),5.8rem)] compact-landscape:text-[clamp(1.4rem,3.2vw,1.8rem)] compact-landscape:leading-tight leading-[.98] font-normal tracking-[-.075em]">
         Denys
-        <br />
-        Skulimovskyi<span className="text-[#d8754c]">.</span>
+        <br className="compact-landscape:hidden" /> Skulimovskyi
+        <span className="text-[#d8754c]">.</span>
       </h1>
-      <p className="mt-2 md:mt-3 text-base tracking-[-.02em] lg:text-lg">
+      <p className="compact-landscape:mt-1 compact-landscape:text-sm mt-2 md:mt-3 text-base tracking-[-.02em] lg:text-lg">
         Building software.
-        <br />
+        <br className="compact-landscape:hidden" />{' '}
         <span className="text-[var(--muted)]">Exploring trails.</span>
       </p>
-      <p className="mt-2 md:mt-3 max-w-[410px] text-xs leading-5 lg:text-sm text-[var(--muted)]">
+      <p className="compact-landscape:mt-1 compact-landscape:text-[11px] compact-landscape:leading-4 mt-2 md:mt-3 max-w-[410px] text-xs leading-5 lg:text-sm text-[var(--muted)]">
         Frontend / Full-stack Engineer.
-        <br />
-        15+ years turning complex ideas into simple, thoughtful experiences.
+        <span className="compact-landscape:hidden">
+          <br />
+          15+ years turning complex ideas into simple, thoughtful experiences.
+        </span>
       </p>
       <ExploreStack />
-      <nav aria-label="Contact links" className="mt-2 flex flex-wrap items-center gap-6">
+      <nav
+        aria-label="Contact links"
+        className="compact-landscape:mt-2 mt-2 flex flex-wrap items-center gap-6"
+      >
         <a
           href={profile.email}
-          className="group flex items-center gap-5 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm text-[var(--paper)] transition-transform hover:-translate-y-1"
+          className="group flex items-center gap-5 rounded-full bg-[var(--ink)] px-5 py-2.5 compact-landscape:py-2 compact-landscape:text-xs text-sm text-[var(--paper)] transition-transform hover:-translate-y-1"
         >
           Say hello{' '}
           <ArrowUpRight
