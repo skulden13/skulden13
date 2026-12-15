@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@theme {
+  --font-sans: 'Arial', 'Helvetica Neue', sans-serif;
+}
+
+:root {
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+::selection {
+  background: #ed895b55;
+}
+
+:focus-visible {
+  outline: 2px solid #d96639;
+  outline-offset: 6px;
+}
